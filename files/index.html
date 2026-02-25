@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --parchment: #f5e6cc;
+    --warm-brown: #8b5e3c;
+    --deep-brown: #4a2e1a;
+    --amber: #d4883a;
+    --soft-red: #c0503a;
+    --ink: #2c1a0e;
+    --shadow: rgba(74,46,26,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(212,136,58,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(192,80,58,0.1) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    font-family: 'Lora', serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    opacity: 0;
+    animation: floatDown linear infinite;
+    z-index: 0;
+  }
+  .petal:nth-child(1)  { left: 5%;  animation-delay: 0s;    animation-duration: 12s; font-size: 14px; }
+  .petal:nth-child(2)  { left: 15%; animation-delay: 3s;    animation-duration: 16s; }
+  .petal:nth-child(3)  { left: 30%; animation-delay: 7s;    animation-duration: 11s; font-size: 12px; }
+  .petal:nth-child(4)  { left: 50%; animation-delay: 1s;    animation-duration: 14s; }
+  .petal:nth-child(5)  { left: 65%; animation-delay: 5s;    animation-duration: 13s; font-size: 16px; }
+  .petal:nth-child(6)  { left: 80%; animation-delay: 9s;    animation-duration: 15s; font-size: 13px; }
+  .petal:nth-child(7)  { left: 90%; animation-delay: 2s;    animation-duration: 10s; }
+
+  @keyframes floatDown {
+    0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Title */
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--deep-brown);
+    text-align: center;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s ease both;
+  }
+  .site-subtitle {
+    color: var(--warm-brown);
+    font-style: italic;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeUp 1s 0.2s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* Paper envelope card */
+  .envelope {
+    width: 100%;
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 1s 0.3s ease both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  /* Envelope flap top */
+  .flap {
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(180deg, #e8cfa4 0%, #dfc090 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 -2px 6px var(--shadow);
+    position: relative;
+    z-index: 2;
+  }
+
+  .letter-card {
+    background: var(--cream);
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(139,94,60,0.12) 27px,
+      rgba(139,94,60,0.12) 28px
+    );
+    border-radius: 0 0 12px 12px;
+    padding: 40px 48px 50px;
+    box-shadow: 0 8px 40px var(--shadow), 0 2px 8px rgba(0,0,0,0.06);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Red margin line */
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    left: 80px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: rgba(192,80,58,0.25);
+    border-radius: 2px;
+  }
+
+  /* Wax seal */
+  .wax-seal {
+    position: absolute;
+    top: -20px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 40% 40%, #d4503a, #8b2010);
+    border-radius: 50%;
+    display: flex; align-items:center; justify-content:center;
+    color: #fdf6ec;
+    font-size: 20px;
+    box-shadow: 0 3px 10px rgba(139,32,16,0.4);
+    cursor: default;
+    user-select: none;
+    transition: transform 0.3s ease;
+    z-index: 5;
+  }
+  .wax-seal:hover { transform: scale(1.1) rotate(10deg); }
+
+  /* Form fields */
+  .field-group {
+    margin-bottom: 22px;
+  }
+
+  label {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-brown);
+    margin-bottom: 6px;
+    padding-left: 34px;
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(139,94,60,0.3);
+    padding: 6px 0 6px 34px;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+  input[type="text"]:focus,
+  textarea:focus {
+    border-bottom-color: var(--amber);
+  }
+  input[type="text"]::placeholder,
+  textarea::placeholder {
+    color: rgba(74,46,26,0.35);
+    font-style: italic;
+  }
+
+  textarea {
+    min-height: 200px;
+    line-height: 27px; /* match ruled lines */
+    padding-top: 6px;
+  }
+
+  /* Feedback bar */
+  .feedback-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 34px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    min-height: 36px;
+  }
+
+  .feedback-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-style: italic;
+    background: rgba(212,136,58,0.12);
+    color: var(--warm-brown);
+    border: 1px solid rgba(212,136,58,0.3);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .feedback-pill.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .feedback-pill.warn {
+    background: rgba(192,80,58,0.1);
+    color: var(--soft-red);
+    border-color: rgba(192,80,58,0.3);
+  }
+  .feedback-pill.good {
+    background: rgba(60,120,60,0.08);
+    color: #3a6b3a;
+    border-color: rgba(60,120,60,0.25);
+  }
+
+  .char-count {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: rgba(74,46,26,0.4);
+    font-style: italic;
+  }
+  .char-count.high { color: var(--soft-red); }
+
+  /* Mood selector */
+  .mood-row {
+    display: flex;
+    gap: 10px;
+    padding-left: 34px;
+    flex-wrap: wrap;
+  }
+  .mood-btn {
+    background: transparent;
+    border: 1.5px solid rgba(139,94,60,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Lora', serif;
+    font-size: 0.82rem;
+    color: var(--warm-brown);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mood-btn:hover {
+    background: rgba(212,136,58,0.1);
+    border-color: var(--amber);
+  }
+  .mood-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--cream);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px dashed rgba(139,94,60,0.25);
+    margin: 28px 0;
+  }
+
+  /* Preview section */
+  .preview-section {
+    display: none;
+    padding: 20px 34px;
+    background: rgba(212,136,58,0.05);
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px dashed rgba(212,136,58,0.3);
+    animation: fadeUp 0.5s ease both;
+  }
+  .preview-section.visible { display: block; }
+  .preview-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--warm-brown);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .preview-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .preview-text .name-highlight {
+    font-style: italic;
+    color: var(--warm-brown);
+    font-weight: 500;
+  }
+
+  /* Action buttons */
+  .actions {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-end;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    padding: 11px 26px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: 2px solid transparent;
+  }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--warm-brown);
+    color: var(--warm-brown);
+  }
+  .btn-outline:hover {
+    background: rgba(139,94,60,0.08);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--amber), var(--soft-red));
+    color: var(--cream);
+    box-shadow: 0 4px 18px rgba(212,136,58,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(212,136,58,0.45);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* Progress bar */
+  .completeness-bar {
+    height: 3px;
+    background: rgba(139,94,60,0.15);
+    border-radius: 2px;
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .completeness-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--soft-red));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--deep-brown);
+    color: var(--cream);
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Sent overlay */
+  .sent-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(74,46,26,0.6);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .sent-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .sent-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 50px 60px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity:0; }
+    to   { transform: scale(1);   opacity:1; }
+  }
+  .sent-icon { font-size: 4rem; display:block; margin-bottom:16px; }
+  .sent-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--deep-brown);
+    margin-bottom: 10px;
+  }
+  .sent-msg { color: var(--warm-brown); font-style:italic; font-size:0.95rem; line-height:1.7; }
+  .sent-close {
+    margin-top: 28px;
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--amber), var(--soft-red));
+    color: var(--cream);
+    border: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sent-close:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petal">🌸</div>
+<div class="petal">🍂</div>
+<div class="petal">🌿</div>
+<div class="petal">✿</div>
+<div class="petal">🌸</div>
+<div class="petal">🍂</div>
+<div class="petal">🌿</div>
+
+<h1 class="site-title">Write a Letter</h1>
+<p class="site-subtitle">Put your heart into words, beautifully.</p>
+
+<div class="envelope">
+  <div class="flap"></div>
+
+  <div class="letter-card">
+    <div class="wax-seal">💌</div>
+
+    <!-- To -->
+    <div class="field-group">
+      <label for="toField">Dear,</label>
+      <input type="text" id="toField" placeholder="Who is this letter for?">
+    </div>
+    <div class="feedback-bar">
+      <div class="feedback-pill" id="toFeedback"></div>
+    </div>
+
+    <!-- Recipient Email -->
+    <div class="field-group">
+      <label for="toEmailField">Their email address</label>
+      <input type="text" id="toEmailField" placeholder="recipient@email.com" autocomplete="off">
+    </div>
+    <div class="feedback-bar">
+      <div class="feedback-pill" id="emailFeedback"></div>
+    </div>
+
+    <!-- From -->
+    <div class="field-group">
+      <label for="fromField">From,</label>
+      <input type="text" id="fromField" placeholder="Your name">
+    </div>
+
+    <!-- Mood -->
+    <div class="field-group">
+      <label>The feeling of this letter</label>
+      <div class="mood-row" id="moodRow">
+        <button class="mood-btn" data-mood="💛 Warm">💛 Warm</button>
+        <button class="mood-btn" data-mood="🥺 Sincere">🥺 Sincere</button>
+        <button class="mood-btn" data-mood="🎉 Joyful">🎉 Joyful</button>
+        <button class="mood-btn" data-mood="💔 Heartfelt">💔 Heartfelt</button>
+        <button class="mood-btn" data-mood="🌸 Tender">🌸 Tender</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Message -->
+    <div class="field-group">
+      <label for="messageField">Your message</label>
+      <textarea id="messageField" placeholder="Let your words flow freely... write what's in your heart."></textarea>
+    </div>
+    <div class="feedback-bar">
+      <div class="feedback-pill" id="messageFeedback"></div>
+      <span class="char-count" id="charCount">0 words</span>
+    </div>
+
+    <!-- Completeness bar -->
+    <div class="completeness-bar">
+      <div class="completeness-fill" id="completeBar"></div>
+    </div>
+
+    <!-- Live preview -->
+    <div class="preview-section" id="previewSection">
+      <div class="preview-label">✦ Live preview of your letter</div>
+      <div class="preview-text" id="previewText"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn btn-outline" id="previewBtn">👁 Preview</button>
+      <button class="btn btn-outline" id="copyBtn">📋 Copy</button>
+      <button class="btn btn-primary" id="sendBtn">✉️ Send via Email</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Sent overlay -->
+<div class="sent-overlay" id="sentOverlay">
+  <div class="sent-card">
+    <span class="sent-icon">💌</span>
+    <h2 class="sent-title">Letter Sent!</h2>
+    <p class="sent-msg" id="sentMsg">Your heartfelt words are on their way. May they arrive with all the warmth you put into them.</p>
+    <button class="sent-close" id="sentClose">Write Another</button>
+  </div>
+</div>
+
+<script>
+  const toField        = document.getElementById('toField');
+  const toEmailField   = document.getElementById('toEmailField');
+  const fromField      = document.getElementById('fromField');
+  const messageField   = document.getElementById('messageField');
+  const toFeedback     = document.getElementById('toFeedback');
+  const emailFeedback  = document.getElementById('emailFeedback');
+  const msgFeedback    = document.getElementById('messageFeedback');
+  const charCount      = document.getElementById('charCount');
+  const completeBar    = document.getElementById('completeBar');
+  const previewSection = document.getElementById('previewSection');
+  const previewText    = document.getElementById('previewText');
+  const previewBtn     = document.getElementById('previewBtn');
+  const copyBtn        = document.getElementById('copyBtn');
+  const sendBtn        = document.getElementById('sendBtn');
+  const toast          = document.getElementById('toast');
+  const sentOverlay    = document.getElementById('sentOverlay');
+  const sentMsg        = document.getElementById('sentMsg');
+  const sentClose      = document.getElementById('sentClose');
+  const moodRow        = document.getElementById('moodRow');
+
+  let selectedMood = '';
+  let previewVisible = false;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // ── Mood selection ──────────────────────────────────────────
+  moodRow.addEventListener('click', e => {
+    const btn = e.target.closest('.mood-btn');
+    if (!btn) return;
+    moodRow.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.toggle('active');
+    selectedMood = btn.classList.contains('active') ? btn.dataset.mood : '';
+    updateCompleteness();
+  });
+
+  // ── To field ────────────────────────────────────────────────
+  toField.addEventListener('input', () => {
+    const val = toField.value.trim();
+    if (!val)          showFeedback(toFeedback, '', '');
+    else if (val.length < 2) showFeedback(toFeedback, 'Keep typing…', 'warn');
+    else               showFeedback(toFeedback, `✓ Writing to ${val}`, 'good');
+    updateCompleteness(); updatePreview();
+  });
+
+  // ── Email field ─────────────────────────────────────────────
+  toEmailField.addEventListener('input', () => {
+    const val = toEmailField.value.trim();
+    if (!val)                   showFeedback(emailFeedback, '', '');
+    else if (!emailRegex.test(val)) showFeedback(emailFeedback, 'Not a valid email…', 'warn');
+    else                        showFeedback(emailFeedback, `✓ Will send to ${val}`, 'good');
+    updateCompleteness();
+  });
+
+  // ── Message field ───────────────────────────────────────────
+  messageField.addEventListener('input', () => {
+    const words = countWords(messageField.value);
+    charCount.textContent = `${words} word${words !== 1 ? 's' : ''}`;
+    charCount.className = 'char-count' + (words > 500 ? ' high' : '');
+    if (!messageField.value.trim())  showFeedback(msgFeedback, '', '');
+    else if (words < 5)              showFeedback(msgFeedback, 'Just getting started…', 'warn');
+    else if (words < 20)             showFeedback(msgFeedback, '✦ Finding your voice…', '');
+    else if (words < 60)             showFeedback(msgFeedback, '✦ A lovely short letter!', 'good');
+    else                             showFeedback(msgFeedback, '✦ A heartfelt, full letter!', 'good');
+    updateCompleteness(); updatePreview();
+  });
+
+  fromField.addEventListener('input', () => { updateCompleteness(); updatePreview(); });
+
+  // ── Helpers ─────────────────────────────────────────────────
+  function countWords(str) { return str.trim() ? str.trim().split(/\s+/).length : 0; }
+
+  function showFeedback(el, text, type) {
+    el.textContent = text;
+    el.className = 'feedback-pill';
+    if (text) { el.classList.add('visible'); if (type) el.classList.add(type); }
+  }
+
+  function updateCompleteness() {
+    let score = 0;
+    if (toField.value.trim().length >= 2)        score += 20;
+    if (emailRegex.test(toEmailField.value.trim())) score += 20;
+    if (fromField.value.trim().length >= 1)      score += 15;
+    if (selectedMood)                            score += 5;
+    score += Math.min(40, Math.floor(countWords(messageField.value) / 2));
+    completeBar.style.width = score + '%';
+    sendBtn.disabled = (score < 55);
+  }
+
+  function updatePreview() { if (previewVisible) renderPreview(); }
+
+  function renderPreview() {
+    const to   = toField.value.trim() || '___';
+    const from = fromField.value.trim() || '___';
+    const msg  = messageField.value.trim() || '...';
+    const mood = selectedMood ? `\n[${selectedMood}]\n\n` : '\n\n';
+    previewText.innerHTML =
+      `<span class="name-highlight">Dear ${escapeHtml(to)},</span>${escapeHtml(mood)}` +
+      `${escapeHtml(msg)}\n\n` +
+      `<span class="name-highlight">With love,\n${escapeHtml(from)}</span>`;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── Preview ─────────────────────────────────────────────────
+  previewBtn.addEventListener('click', () => {
+    previewVisible = !previewVisible;
+    if (previewVisible) { renderPreview(); previewSection.classList.add('visible'); previewBtn.textContent = '🙈 Hide Preview'; }
+    else               { previewSection.classList.remove('visible'); previewBtn.textContent = '👁 Preview'; }
+  });
+
+  // ── Copy ────────────────────────────────────────────────────
+  copyBtn.addEventListener('click', async () => {
+    const to   = toField.value.trim() || '___';
+    const from = fromField.value.trim() || '___';
+    const mood = selectedMood ? `[${selectedMood}]\n\n` : '';
+    const text = `Dear ${to},\n\n${mood}${messageField.value.trim()}\n\nWith love,\n${from}`;
+    try { await navigator.clipboard.writeText(text); showToast('Letter copied to clipboard! 📋'); }
+    catch { showToast('Could not copy automatically.'); }
+  });
+
+  // ── Send (calls backend) ────────────────────────────────────
+  sendBtn.addEventListener('click', async () => {
+    sendBtn.disabled = true;
+    sendBtn.textContent = '⏳ Sending…';
+
+    const payload = {
+      to:      toField.value.trim(),
+      toEmail: toEmailField.value.trim(),
+      from:    fromField.value.trim(),
+      mood:    selectedMood,
+      message: messageField.value.trim(),
+    };
+
+    try {
+      const res  = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        sentMsg.textContent = `Your letter was delivered to ${payload.toEmail}! May it arrive with all the warmth you put into it. 🌸`;
+        sentOverlay.classList.add('show');
+        for (let i = 0; i < 18; i++) burstParticle();
+      } else {
+        showToast('⚠️ ' + (data.error || 'Something went wrong.'));
+        sendBtn.disabled = false;
+        sendBtn.textContent = '✉️ Send via Email';
+      }
+    } catch (err) {
+      showToast('⚠️ Could not reach the server. Is it running?');
+      sendBtn.disabled = false;
+      sendBtn.textContent = '✉️ Send via Email';
+    }
+  });
+
+  // ── Reset after sent ────────────────────────────────────────
+  sentClose.addEventListener('click', () => {
+    sentOverlay.classList.remove('show');
+    [toField, toEmailField, fromField, messageField].forEach(f => f.value = '');
+    selectedMood = '';
+    moodRow.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+    previewSection.classList.remove('visible');
+    previewVisible = false;
+    previewBtn.textContent = '👁 Preview';
+    [toFeedback, emailFeedback, msgFeedback].forEach(f => showFeedback(f, '', ''));
+    charCount.textContent = '0 words';
+    completeBar.style.width = '0%';
+    sendBtn.textContent = '✉️ Send via Email';
+    updateCompleteness();
+  });
+
+  // ── Toast ───────────────────────────────────────────────────
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // ── Burst particles ─────────────────────────────────────────
+  function burstParticle() {
+    const el = document.createElement('div');
+    el.textContent = ['💛','🌸','✨','💌','🍂','🎉','🥺','💕'][Math.floor(Math.random()*8)];
+    el.style.cssText = `position:fixed;font-size:${16+Math.random()*16}px;pointer-events:none;z-index:200;
+      left:${30+Math.random()*40}vw;top:${20+Math.random()*60}vh;
+      animation:burst${Math.random()>0.5?'L':'R'} 1.2s ease-out both;`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1300);
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes burstL{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.3) translate(-80px,-120px) rotate(-30deg)}}
+    @keyframes burstR{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.3) translate(80px,-120px) rotate(30deg)}}
+  `;
+  document.head.appendChild(style);
+
+  // Initial
+  sendBtn.disabled = true;
+  updateCompleteness();
+</script>
+</body>
+</html>

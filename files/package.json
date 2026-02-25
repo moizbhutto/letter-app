@@ -1,0 +1,11 @@
+{
+  "name": "warm-letter-app",
+  "version": "1.0.0",
+  "description": "Send warm letters via email — serverless on Vercel",
+  "dependencies": {
+    "nodemailer": "^6.9.7"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}
